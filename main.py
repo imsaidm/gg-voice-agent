@@ -149,7 +149,7 @@ async def get_agent(env, call_request):
 
     return LlmAgent(
         model=os.getenv("LLM_MODEL", "openai/gpt-4o"),
-        api_key=os.getenv("OPENAI_API_KEY"),
+        api_key=os.getenv("OPENAI_API_KEY") or os.getenv("ANTHROPIC_API_KEY"),
         tools=[get_user_context, log_checkin, get_habits, log_goal, end_call],
         config=LlmConfig(
             system_prompt=system_prompt_with_context,
